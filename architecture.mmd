@@ -1,0 +1,8 @@
+flowchart LR
+  Browser[Visitor browser] -->|HTTP TCP 80; allowlisted public IP| IGW[Internet Gateway]
+  IGW --> EC2[Public EC2<br/>Apache + PHP-FPM + WordPress]
+  EC2 -->|MySQL TCP 3306<br/>EC2 security group source| RDS[Private RDS for MySQL<br/>wordpress database]
+  EC2 -. optional asset upload<br/>not configured .-> S3[Private S3 bucket]
+  EC2 -->|HTML response| Browser
+  IAM[EC2 instance role] -->|read one secret| SM[Secrets Manager<br/>RDS-generated username/password]
+  EC2 -->|retrieve credentials| SM

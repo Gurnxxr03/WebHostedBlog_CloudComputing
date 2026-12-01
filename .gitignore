@@ -1,0 +1,8 @@
+# Never commit credentials, private keys, or live database exports.
+*.pem
+*.key
+*.sql.gz
+database-dump.sql
+.env
+wp-config.php
+*-secret.json
